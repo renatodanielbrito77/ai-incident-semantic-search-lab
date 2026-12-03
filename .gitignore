@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+artifacts/index_manifest.json
+.qdrant-storage/
+*.egg-info/
+.vscode/

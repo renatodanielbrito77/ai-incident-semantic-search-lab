@@ -1,0 +1,12 @@
+{"query":"pagamentos ficaram lentos porque o pool do banco chegou ao limite","relevant_ids":["INC-007","INC-012","INC-021"]}
+{"query":"gateway externo demorou e as autorizações expiraram","relevant_ids":["INC-001"]}
+{"query":"fila de e-mails cresceu por limite do provedor","relevant_ids":["INC-005"]}
+{"query":"réplica atrasada mostrou estoque antigo","relevant_ids":["INC-006"]}
+{"query":"pedido foi criado duas vezes depois de repetir a requisição","relevant_ids":["INC-008"]}
+{"query":"consumidor de mensagens perdeu uma partição","relevant_ids":["INC-009"]}
+{"query":"relatório falhou por memória no lote grande","relevant_ids":["INC-010"]}
+{"query":"token deixou de ser aceito depois da troca da chave","relevant_ids":["INC-016"]}
+{"query":"upload de arquivo grande expirou no proxy","relevant_ids":["INC-019"]}
+{"query":"fila de cobranças acumulou esperando conexões do banco","relevant_ids":["INC-021"]}
+{"query":"impressora térmica perdeu o rolo de papel e parou","relevant_ids":[]}
+{"query":"aplicativo de música não conseguiu reproduzir uma canção","relevant_ids":[]}
