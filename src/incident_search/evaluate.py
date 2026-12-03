@@ -18,7 +18,7 @@ def evaluate(settings: Settings) -> dict:
     no_match_top_scores: list[float] = []
     details = []
     for case in cases:
-        raw_results, _ = search(settings, case["query"], limit=3)
+        raw_results, _ = search(settings, case["query"], limit=3, apply_threshold=False)
         ids = [result.id for result in raw_results]
         if case["relevant_ids"]:
             hit = bool(set(ids) & set(case["relevant_ids"]))

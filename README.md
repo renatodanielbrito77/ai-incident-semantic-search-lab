@@ -35,7 +35,10 @@ O cliente usa a API atual de embeddings do Ollama: `POST http://localhost:11434/
 
 ## Instalação e execução
 
+Execute os comandos a partir da raiz do projeto, onde estão `data/` e `docker-compose.yml`.
+
 ```bash
+cd /caminho/para/ai-incident-semantic-search-lab
 ollama pull nomic-embed-text-v2-moe
 docker compose up -d qdrant
 
@@ -98,6 +101,53 @@ python -m incident_search.cli validate-corpus
 ```
 
 Os testes unitários não exigem Ollama nem Docker. A avaliação semanticamente real exige ambos, porque usa o modelo local escolhido.
+
+## Conferência de conclusão do MVP
+
+Todos os pontos do escopo aprovado foram entregues:
+
+| Requisito | Situação |
+| --- | --- |
+| Interface de linha de comando | Entregue em `incident_search.cli` |
+| Corpus fictício com cerca de 30 incidentes | 30 registros em `data/incidents.jsonl` |
+| Embeddings locais via Ollama | `nomic-embed-text-v2-moe`, `POST /api/embed` |
+| Índice local reconstruível | Qdrant com coleção recriada por `build-index` |
+| Metadados do modelo e corpus | Manifesto com modelo, dimensão, versão e SHA-256 |
+| Similaridade de cosseno e top 3 | Distância `COSINE`, limite padrão 3 |
+| Resultado com ID, serviço, resumo e score | Entregue pela CLI |
+| Rejeição por limiar | Limiar derivado da avaliação e persistido no manifesto |
+| Avaliação | 10 consultas relevantes e 2 sem correspondência |
+| Hit@3 | Calculado pelo comando `evaluate` |
+| Instalação, exemplos e limitações | Documentados neste README |
+
+Não há implementação pendente que seja necessária para este MVP. RAG, geração de respostas, agente, API web, diagnóstico, severidade e recomendação permanecem fora do escopo por decisão do projeto.
+
+## Melhorias possíveis
+
+Estas melhorias são posteriores ao MVP e não devem ser confundidas com requisitos faltantes:
+
+### Prioridade alta — confiabilidade da avaliação
+
+- Ampliar o conjunto de avaliação para dezenas ou centenas de consultas, com múltiplos julgamentos relevantes por consulta.
+- Adicionar métricas como Precision@3, Recall@3, MRR, distribuição dos scores e matriz de falsos positivos/negativos.
+- Criar um teste de integração opcional que suba Qdrant e valide indexação e consulta reais; manter os testes unitários sem dependências externas.
+- Versionar também a versão do modelo e do runtime no manifesto para facilitar a reprodução dos resultados.
+
+### Prioridade média — operação local
+
+- Adicionar comando `healthcheck` para testar Ollama, modelo, Qdrant e compatibilidade da dimensão.
+- Melhorar mensagens de erro para serviços indisponíveis, coleção ausente, modelo ausente e corpus inconsistente.
+- Permitir arquivo de configuração ou opções CLI para URL, modelo, coleção, dimensão e margem do limiar.
+- Medir e exibir latência de embedding e consulta, sem transformar o score em probabilidade.
+
+### Prioridade baixa — evolução do experimento
+
+- Comparar mais de um modelo de embedding mantendo o mesmo corpus e avaliação.
+- Implementar atualização incremental do índice, em vez de somente reconstrução completa.
+- Adicionar uma pequena visualização offline dos resultados da avaliação.
+- Automatizar CI para testes unitários, validação do corpus e checagem do Compose; a avaliação real continuaria separada por depender de Ollama/Qdrant.
+
+Nenhuma dessas melhorias autoriza inferir causa, repetir solução histórica ou tratar similaridade como probabilidade.
 
 ## Limitações
 

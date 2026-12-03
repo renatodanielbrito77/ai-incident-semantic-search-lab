@@ -3,7 +3,22 @@ from pathlib import Path
 import os
 
 
-ROOT = Path(__file__).resolve().parents[2]
+def _project_root() -> Path:
+    configured_root = os.getenv("INCIDENT_SEARCH_ROOT")
+    if configured_root:
+        return Path(configured_root).expanduser().resolve()
+
+    working_root = Path.cwd()
+    if (working_root / "data" / "incidents.jsonl").exists():
+        return working_root
+
+    source_root = Path(__file__).resolve().parents[2]
+    if (source_root / "data" / "incidents.jsonl").exists():
+        return source_root
+    return working_root
+
+
+ROOT = _project_root()
 
 
 @dataclass(frozen=True)
